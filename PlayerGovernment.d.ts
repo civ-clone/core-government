@@ -17,7 +17,10 @@ export declare class PlayerGovernment
   extends DataObject
   implements IPlayerGovernment
 {
-  #private;
+  private _availableGovernmentRegistry;
+  private _government;
+  private _player;
+  private _rulesRegistry;
   constructor(
     player: Player,
     availableGovernmentRegistry?: AvailableGovernmentRegistry,

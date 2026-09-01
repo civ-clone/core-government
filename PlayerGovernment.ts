@@ -24,10 +24,10 @@ export interface IPlayerGovernment extends IDataObject {
 }
 
 export class PlayerGovernment extends DataObject implements IPlayerGovernment {
-  #availableGovernmentRegistry: AvailableGovernmentRegistry;
-  #government: Government | null = null;
-  #player: Player;
-  #rulesRegistry: RuleRegistry;
+  private _availableGovernmentRegistry: AvailableGovernmentRegistry;
+  private _government: Government | null = null;
+  private _player: Player;
+  private _rulesRegistry: RuleRegistry;
 
   constructor(
     player: Player,
@@ -36,40 +36,40 @@ export class PlayerGovernment extends DataObject implements IPlayerGovernment {
   ) {
     super();
 
-    this.#player = player;
-    this.#availableGovernmentRegistry = availableGovernmentRegistry;
-    this.#rulesRegistry = rulesRegistry;
+    this._player = player;
+    this._availableGovernmentRegistry = availableGovernmentRegistry;
+    this._rulesRegistry = rulesRegistry;
 
     this.addKey('available', 'current');
   }
 
   available(): typeof Government[] {
-    return this.#availableGovernmentRegistry.filter(
+    return this._availableGovernmentRegistry.filter(
       (GovernmentType: typeof Government) =>
-        this.#rulesRegistry
+        this._rulesRegistry
           .get(Availability)
-          .some((rule) => rule.validate(GovernmentType, this.#player))
+          .some((rule) => rule.validate(GovernmentType, this._player))
     );
   }
 
   current(): Government | null {
-    return this.#government;
+    return this._government;
   }
 
   is(...governments: typeof Government[]): boolean {
     return governments.some(
-      (Government) => this.#government instanceof Government
+      (Government) => this._government instanceof Government
     );
   }
 
   player(): Player {
-    return this.#player;
+    return this._player;
   }
 
   set(government: Government): void {
-    this.#government = government;
+    this._government = government;
 
-    this.#rulesRegistry.process(Changed, this.#player, government);
+    this._rulesRegistry.process(Changed, this._player, government);
   }
 }
 
