@@ -24,6 +24,10 @@ export interface IPlayerGovernment extends IDataObject {
 }
 
 export class PlayerGovernment extends DataObject implements IPlayerGovernment {
+  static readonly transient = [
+    '_availableGovernmentRegistry',
+    '_rulesRegistry',
+  ];
   private _availableGovernmentRegistry: AvailableGovernmentRegistry;
   private _government: Government | null = null;
   private _player: Player;

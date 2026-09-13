@@ -35,5 +35,9 @@ class PlayerGovernment extends DataObject_1.DataObject {
     }
 }
 exports.PlayerGovernment = PlayerGovernment;
+PlayerGovernment.transient = [
+    '_availableGovernmentRegistry',
+    '_rulesRegistry',
+];
 exports.default = PlayerGovernment;
 //# sourceMappingURL=PlayerGovernment.js.map

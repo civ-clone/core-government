@@ -17,6 +17,7 @@ export declare class PlayerGovernment
   extends DataObject
   implements IPlayerGovernment
 {
+  static readonly transient: string[];
   private _availableGovernmentRegistry;
   private _government;
   private _player;
