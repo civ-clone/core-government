@@ -30,8 +30,9 @@ class PlayerGovernment extends DataObject_1.DataObject {
         return this._player;
     }
     set(government) {
+        const previous = this._government;
         this._government = government;
-        this._rulesRegistry.process(Changed_1.default, this._player, government);
+        this._rulesRegistry.process(Changed_1.default, this._player, government, previous);
     }
 }
 exports.PlayerGovernment = PlayerGovernment;

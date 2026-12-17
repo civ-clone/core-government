@@ -16,9 +16,9 @@ import Government from './Government';
 import Player from '@civ-clone/core-player/Player';
 
 export interface IPlayerGovernment extends IDataObject {
-  available(): typeof Government[];
+  available(): (typeof Government)[];
   current(): Government | null;
-  is(...governments: typeof Government[]): boolean;
+  is(...governments: (typeof Government)[]): boolean;
   player(): Player;
   set(government: Government): void;
 }
@@ -47,7 +47,7 @@ export class PlayerGovernment extends DataObject implements IPlayerGovernment {
     this.addKey('available', 'current');
   }
 
-  available(): typeof Government[] {
+  available(): (typeof Government)[] {
     return this._availableGovernmentRegistry.filter(
       (GovernmentType: typeof Government) =>
         this._rulesRegistry
@@ -60,7 +60,7 @@ export class PlayerGovernment extends DataObject implements IPlayerGovernment {
     return this._government;
   }
 
-  is(...governments: typeof Government[]): boolean {
+  is(...governments: (typeof Government)[]): boolean {
     return governments.some(
       (Government) => this._government instanceof Government
     );
@@ -71,9 +71,11 @@ export class PlayerGovernment extends DataObject implements IPlayerGovernment {
   }
 
   set(government: Government): void {
+    const previous = this._government;
+
     this._government = government;
 
-    this._rulesRegistry.process(Changed, this._player, government);
+    this._rulesRegistry.process(Changed, this._player, government, previous);
   }
 }
 
